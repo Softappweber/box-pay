@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery — soloDS Box</title>
+<style>
+/* Re-using the exact same theme tokens from index.html for consistency */
+:root, [data-theme="midnight"]{
+  --bg:#07070c; --bg-alt:#0b0b12; --surface:#131318; --surface-2:#0f0f14;
+  --border:#23232e; --border-soft:#1a1a22; --text:#f5f5f7; --text-muted:#a1a1aa;
+  --text-dim:#6b6b76; --brand:#8b5cf6; --brand-2:#6366f1; --brand-soft:#c4b5fd;
+  --brand-glow:rgba(139,92,246,0.45); --brand-tint:rgba(139,92,246,0.10);
+  --nav-bg:rgba(7,7,12,0.85); --shadow-card:0 25px 60px rgba(139,92,246,0.12); --radius:20px;
+}
+[data-theme="light"]{
+  --bg:#f7f7fb; --bg-alt:#ffffff; --surface:#ffffff; --surface-2:#fbfbfe;
+  --border:#e4e4ee; --border-soft:#eeeef5; --text:#14141c; --text-muted:#55556a;
+  --text-dim:#8a8a9c; --brand:#6d28d9; --brand-2:#4f46e5; --brand-soft:#7c3aed;
+  --brand-glow:rgba(109,40,217,0.30); --brand-tint:rgba(109,40,217,0.07);
+  --nav-bg:rgba(255,255,255,0.88); --shadow-card:0 25px 60px rgba(109,40,217,0.12); --radius:20px;
+}
+[data-theme="emerald"]{
+  --bg:#04120e; --bg-alt:#061a14; --surface:#0a211b; --surface-2:#081c16;
+  --border:#17413a; --border-soft:#0f2f28; --text:#eefdf7; --text-muted:#9ec9bc;
+  --text-dim:#5f8f81; --brand:#10b981; --brand-2:#0d9488; --brand-soft:#6ee7b7;
+  --brand-glow:rgba(16,185,129,0.40); --brand-tint:rgba(16,185,129,0.10);
+  --nav-bg:rgba(4,18,14,0.85); --shadow-card:0 25px 60px rgba(16,185,129,0.14); --radius:20px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+  line-height:1.6; transition:background .45s ease;
+}
+a{text-decoration:none;color:inherit}
+
+/* Navbar */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--nav-bg); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border-soft); transition:background .45s;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo span{font-size:30px;}
+.nav-text{font-size:19px;font-weight:800;background:linear-gradient(135deg,var(--brand-soft),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.theme-switch{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px;border-radius:50px;}
+.theme-dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .25s;}
+.theme-dot[data-theme-btn="midnight"]{background:linear-gradient(135deg,#8b5cf6,#3b0764)}
+.theme-dot[data-theme-btn="light"]{background:linear-gradient(135deg,#ffffff,#c7c7d9)}
+.theme-dot[data-theme-btn="emerald"]{background:linear-gradient(135deg,#34d399,#065f46)}
+.theme-dot.active{border-color:var(--text);box-shadow:0 0 0 3px var(--brand-tint)}
+.nav-cta{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;transition:all .3s;}
+
+/* Gallery Content */
+.gallery-section{padding:140px 48px 80px;max-width:1200px;margin:0 auto;}
+.title{text-align:center;font-size:42px;font-weight:900;letter-spacing:-1.5px;margin-bottom:10px;background:linear-gradient(135deg,var(--text),var(--text-muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{text-align:center;color:var(--text-dim);font-size:17px;margin-bottom:50px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;}
+.shot-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; transition:all .35s; box-shadow:var(--shadow-card); position:relative;
+}
+.shot-card:hover{border-color:var(--brand); transform:translateY(-8px);}
+.shot-card img{width:100%;height:auto;display:block;object-fit:cover;}
+.shot-caption{padding:20px;text-align:center;}
+.shot-caption h3{font-size:18px;font-weight:700;margin-bottom:6px;}
+.shot-caption p{font-size:14px;color:var(--text-dim);}
+
+/* Placeholders (Remove when you add real images) */
+.placeholder{
+  aspect-ratio:16/10; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--surface-2); color:var(--text-dim); border-bottom:1px solid var(--border-soft);
+}
+.placeholder .icon{font-size:44px;margin-bottom:10px;opacity:.6}
+.placeholder p{font-size:13px;}
+
+.back-btn{
+  display:inline-flex; align-items:center; gap:8px; margin-top:40px;
+  padding:14px 28px; border-radius:12px; font-weight:700; font-size:15px;
+  background:var(--surface); border:1px solid var(--border); color:var(--text);
+  transition:all .3s;
+}
+.back-btn:hover{border-color:var(--brand); color:var(--brand-soft); background:var(--brand-tint);}
+
+@media(max-width:768px){
+  .gallery-section{padding:120px 20px 60px;}
+  .title{font-size:32px;}
+  .navbar{padding:14px 20px;}
+  .theme-switch{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <span>📦</span>
+    <span class="nav-text">soloDS Box</span>
+  </div>
+  <div class="nav-right">
+    <div class="theme-switch">
+      <button class="theme-dot active" data-theme-btn="midnight"></button>
+      <button class="theme-dot" data-theme-btn="light"></button>
+      <button class="theme-dot" data-theme-btn="emerald"></button>
+    </div>
+    <a href="index.html" class="nav-cta">Back to Home</a>
+  </div>
+</nav>
+
+<main class="gallery-section">
+  <h1 class="title">Inside soloDS Box</h1>
+  <p class="subtitle">Take a look at the dashboard, the tools, and the experience.</p>
+
+  <div class="grid">
+    <!-- IMAGE 1 -->
+    <div class="shot-card">
+      <!-- Replace placeholder with: <img src="your-dashboard.png" alt="Dashboard"> -->
+      <div class="placeholder">
+        <span class="icon">🖥️</span>
+        <p>Replace with &lt;img src="shot-dashboard.png"&gt;</p>
+      </div>
+      <div class="shot-caption">
+        <h3>Main Dashboard</h3>
+        <p>All your apps in one sidebar.</p>
+      </div>
+    </div>
+
+    <!-- IMAGE 2 -->
+    <div class="shot-card">
+      <!-- Replace placeholder with: <img src="your-live-studio.png" alt="Live Studio"> -->
+      <div class="placeholder">
+        <span class="icon">🎙️</span>
+        <p>Replace with &lt;img src="shot-studio.png"&gt;</p>
+      </div>
+      <div class="shot-caption">
+        <h3>Live Studio</h3>
+        <p>Record audio, capture photos, create videos.</p>
+      </div>
+    </div>
+
+    <!-- IMAGE 3 -->
+    <div class="shot-card">
+      <!-- Replace placeholder with: <img src="your-file-drop.png" alt="File Drop"> -->
+      <div class="placeholder">
+        <span class="icon">🚀</span>
+        <p>Replace with &lt;img src="shot-drop.png"&gt;</p>
+      </div>
+      <div class="shot-caption">
+        <h3>File Drop</h3>
+        <p>Transfer files between PC and Mobile instantly.</p>
+      </div>
+    </div>
+    
+    <!-- IMAGE 4 -->
+    <div class="shot-card">
+      <!-- Replace placeholder with: <img src="your-themes.png" alt="Themes"> -->
+      <div class="placeholder">
+        <span class="icon">🎨</span>
+        <p>Replace with &lt;img src="shot-themes.png"&gt;</p>
+      </div>
+      <div class="shot-caption">
+        <h3>Custom Themes</h3>
+        <p>Personalize your Box with 10 premium themes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <a href="index.html" class="back-btn">← Back to Landing Page</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var dots = document.querySelectorAll('.theme-dot');
+  function setTheme(name){
+    root.setAttribute('data-theme', name);
+    dots.forEach(function(d){ d.classList.toggle('active', d.getAttribute('data-theme-btn') === name); });
+  }
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ setTheme(d.getAttribute('data-theme-btn')); });
+  });
+  setTheme('midnight'); // Resets on reload
+})();
+</script>
+
+</body>
+</html>
