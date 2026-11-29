@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fc">
+<title>soloDS Box — One Workspace. 16 Modules. ₹300 Lifetime.</title>
+<meta name="description" content="Discover soloDS Box: a browser-based personal cloud workspace with 16 modules, 60 features and one ₹300 lifetime payment.">
+<meta name="color-scheme" content="light dark">
+
+<style>
+:root{
+  --bg:#f7f7fc;
+  --surface:#ffffff;
+  --surface2:#f0eff8;
+  --text:#171629;
+  --muted:#69697d;
+  --line:#e5e3ef;
+  --purple:#7654e8;
+  --purple2:#9a7cf7;
+  --accent:#4c39bd;
+  --green:#16845a;
+  --shadow:0 18px 55px rgba(43,31,91,.09);
+  --nav:rgba(255,255,255,.88);
+}
+html[data-theme="dark"]{
+  --bg:#0c0b13;
+  --surface:#15131f;
+  --surface2:#1d1a2a;
+  --text:#f5f2ff;
+  --muted:#aaa5bc;
+  --line:#302b40;
+  --purple:#a58aff;
+  --purple2:#7654e8;
+  --accent:#c5b5ff;
+  --green:#66d9a8;
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+  --nav:rgba(15,13,23,.88);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.65;overflow-x:hidden;
+  transition:background .25s,color .25s;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.gradient-text{
+  background:linear-gradient(115deg,#6848dc,#a17bf9 55%,#4c72df);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 14px;border:1px solid var(--line);
+  border-radius:50px;color:var(--purple);
+  font-size:11px;font-weight:850;letter-spacing:1.3px;
+  text-transform:uppercase;background:var(--surface);
+}
+.eyebrow:before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#36b989;box-shadow:0 0 0 4px rgba(54,185,137,.12);
+}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:10px;
+  border:0;border-radius:13px;padding:14px 23px;
+  font-size:14px;font-weight:850;cursor:pointer;
+  transition:.2s ease;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{
+  color:white;background:linear-gradient(120deg,#6848dc,#9270f1);
+  box-shadow:0 10px 28px rgba(118,84,232,.25);
+}
+.btn-primary:hover{box-shadow:0 16px 36px rgba(118,84,232,.35)}
+.btn-secondary{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--line);
+}
+.section{padding:92px 0}
+.section-heading{text-align:center;max-width:760px;margin:0 auto 44px}
+.section-heading h2{
+  font-size:clamp(29px,4vw,45px);line-height:1.14;
+  letter-spacing:-1.7px;font-weight:900;margin:17px 0 13px;
+}
+.section-heading p{color:var(--muted);font-size:15px}
+.navbar{
+  position:fixed;z-index:100;top:0;left:0;right:0;
+  background:var(--nav);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  width:min(1240px,calc(100% - 36px));margin:auto;
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:-.6px}
+.brand-mark{
+  width:43px;height:43px;border-radius:14px;
+  display:grid;place-items:center;color:white;font-size:23px;
+  background:linear-gradient(140deg,#6544d8,#a78bfa);
+  box-shadow:0 8px 22px rgba(118,84,232,.3);
+}
+.brand-name{font-size:19px}
+.brand-name span{color:var(--purple)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:12px;font-weight:750;color:var(--muted)}
+.nav-links a:hover{color:var(--purple)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{
+  width:42px;height:42px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);color:var(--text);
+  cursor:pointer;font-size:18px;
+}
+.nav-buy{padding:11px 17px;font-size:12px}
+.menu-toggle{display:none}
+.hero{
+  position:relative;min-height:790px;padding:155px 0 85px;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;pointer-events:none;border-radius:50%;
+  filter:blur(3px);
+}
+.hero:before{
+  width:660px;height:660px;right:-210px;top:30px;
+  background:radial-gradient(circle,rgba(142,112,242,.17),transparent 68%);
+}
+.hero:after{
+  width:500px;height:500px;left:-240px;bottom:-180px;
+  background:radial-gradient(circle,rgba(95,132,226,.12),transparent 70%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:55px;position:relative;z-index:1;
+}
+.hero-copy h1{
+  font-size:clamp(43px,6vw,76px);line-height:1.02;
+  letter-spacing:-4px;font-weight:950;margin:23px 0;
+}
+.hero-copy>p{max-width:610px;color:var(--muted);font-size:17px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-proof{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px}
+.proof-item{font-size:12px;font-weight:750;color:var(--muted)}
+.proof-item b{color:var(--green);margin-right:6px}
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center}
+.orbit{
+  position:absolute;width:410px;height:410px;border-radius:50%;
+  border:1px solid rgba(132,103,223,.19);
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid rgba(132,103,223,.15);
+  border-radius:50%;
+}
+.orbit:before{inset:35px}.orbit:after{inset:75px}
+.hero-product{
+  position:relative;width:min(390px,100%);padding:27px;
+  border-radius:28px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transform:rotate(-2deg);
+}
+.product-top{display:flex;align-items:center;justify-content:space-between}
+.product-brand{display:flex;align-items:center;gap:9px;font-weight:900}
+.product-brand .brand-mark{width:35px;height:35px;font-size:18px;border-radius:11px}
+.live-pill{
+  background:rgba(42,174,125,.1);color:var(--green);
+  padding:6px 10px;border-radius:30px;font-size:10px;font-weight:850;
+}
+.product-title{font-size:23px;font-weight:900;margin:25px 0 5px}
+.product-caption{font-size:12px;color:var(--muted)}
+.product-tiles{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:24px;
+}
+.product-tile{
+  padding:15px;border:1px solid var(--line);
+  border-radius:15px;background:var(--bg);
+}
+.product-tile .tile-icon{font-size:22px}
+.product-tile b{display:block;font-size:12px;margin-top:8px}
+.product-tile small{font-size:10px;color:var(--muted)}
+.floating-label{
+  position:absolute;background:var(--surface);border:1px solid var(--line);
+  padding:12px 15px;border-radius:14px;box-shadow:var(--shadow);
+  font-size:11px;font-weight:850;
+}
+.label-one{top:44px;right:-5px}
+.label-two{bottom:43px;left:-15px}
+.stat-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:20px;
+  background:var(--surface);box-shadow:var(--shadow);
+  overflow:hidden;margin-top:-20px;position:relative;z-index:4;
+}
+.stat{padding:25px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:26px;font-weight:950;letter-spacing:-1px}
+.stat span{font-size:11px;color:var(--muted);font-weight:750}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.intro-card{
+  padding:25px;border:1px solid var(--line);
+  border-radius:18px;background:var(--surface);
+}
+.intro-icon{font-size:26px}
+.intro-card h3{font-size:16px;margin:13px 0 7px}
+.intro-card p{font-size:13px;color:var(--muted)}
+.modules-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.module-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:19px;padding:23px;transition:.22s;
+  position:relative;overflow:hidden;
+}
+.module-card:hover{
+  transform:translateY(-5px);border-color:var(--purple);
+  box-shadow:var(--shadow);
+}
+.module-number{font-size:10px;color:var(--purple);font-weight:950;letter-spacing:1px}
+.module-icon{
+  width:49px;height:49px;border-radius:15px;
+  display:grid;place-items:center;font-size:24px;
+  background:var(--surface2);margin:15px 0;
+}
+.module-card h3{font-size:15px;font-weight:900}
+.module-card p{font-size:12px;color:var(--muted);margin-top:7px}
+.module-tag{
+  display:inline-block;margin-top:15px;padding:5px 9px;
+  background:var(--surface2);border-radius:30px;
+  color:var(--purple);font-size:9px;font-weight:850;
+}
+.feature-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:23px;
+}
+.feature-toolbar p{font-size:13px;color:var(--muted)}
+.feature-count{font-size:12px;font-weight:900;color:var(--purple)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:17px;display:flex;gap:12px;
+}
+.feature-index{
+  flex:0 0 31px;height:31px;border-radius:10px;
+  display:grid;place-items:center;background:var(--surface2);
+  color:var(--purple);font-size:10px;font-weight:950;
+}
+.feature-card h3{font-size:12px;font-weight:900}
+.feature-card p{font-size:11px;color:var(--muted);margin-top:4px}
+.note{
+  margin-top:23px;padding:17px 19px;border-radius:14px;
+  background:var(--surface2);font-size:12px;color:var(--muted);
+}
+.note b{color:var(--text)}
+.comparison-section{background:var(--surface2)}
+.comparison-box{
+  overflow-x:auto;border-radius:20px;border:1px solid var(--line);
+  background:var(--surface);box-shadow:var(--shadow);
+}
+.compare{width:100%;min-width:820px;border-collapse:collapse}
+.compare th,.compare td{
+  padding:17px 19px;text-align:left;border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+.compare th{
+  background:var(--surface2);font-size:11px;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--muted);
+}
+.compare tr:last-child td{border-bottom:0}
+.compare td:first-child{font-weight:850}
+.compare .ours{background:rgba(119,83,230,.07);font-weight:850;color:var(--purple)}
+.compare .price-row td{font-weight:900}
+.table-note{font-size:11px;color:var(--muted);margin-top:16px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.why-copy h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1.8px;margin:18px 0}
+.why-copy p{color:var(--muted);font-size:14px;margin-top:13px}
+.why-quote{
+  padding:35px;border-radius:23px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.why-quote blockquote{
+  font-size:clamp(20px,3vw,29px);font-weight:900;
+  letter-spacing:-.8px;line-height:1.35;
+}
+.why-quote small{display:block;color:var(--muted);font-size:11px;margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.step{
+  padding:26px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);
+}
+.step-num{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;background:var(--purple);color:white;
+  font-weight:950;
+}
+.step h3{font-size:16px;margin:18px 0 8px}
+.step p{font-size:12px;color:var(--muted)}
+.pricing-area{
+  background:linear-gradient(145deg,rgba(127,91,231,.12),transparent 65%);
+}
+.price-card{
+  max-width:680px;margin:auto;padding:43px;
+  border-radius:26px;background:var(--surface);
+  border:2px solid var(--purple);box-shadow:var(--shadow);
+  position:relative;
+}
+.price-ribbon{
+  position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  background:var(--purple);color:white;padding:7px 17px;
+  border-radius:30px;font-size:10px;font-weight:950;
+  white-space:nowrap;text-transform:uppercase;letter-spacing:.6px;
+}
+.price-card h3{text-align:center;font-size:23px;font-weight:950}
+.price-sub{text-align:center;color:var(--muted);font-size:12px;margin-top:7px}
+.price-value{text-align:center;font-size:68px;line-height:1.2;font-weight:950;letter-spacing:-3px;margin:25px 0 4px}
+.price-value small{font-size:15px;letter-spacing:0;color:var(--muted)}
+.price-once{text-align:center;color:var(--green);font-size:12px;font-weight:850}
+.price-includes{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin:30px 0;
+}
+.price-includes span{font-size:12px;color:var(--muted)}
+.price-includes span:before{content:"✓";color:var(--green);font-weight:950;margin-right:9px}
+.price-card .btn{width:100%;padding:17px}
+.price-disclaimer{font-size:10px;color:var(--muted);text-align:center;margin-top:18px}
+.faq-list{max-width:820px;margin:auto}
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;margin-bottom:10px;overflow:hidden;
+}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:19px 22px;
+  font-size:13px;font-weight:850;position:relative;padding-right:55px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{
+  content:"+";position:absolute;right:22px;top:13px;
+  color:var(--purple);font-size:24px;
+}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{padding:0 22px 20px;color:var(--muted);font-size:12px}
+.final-cta{
+  text-align:center;padding:85px 20px;
+  background:linear-gradient(120deg,#24184e,#6848c9);
+  color:white;
+}
+.final-cta h2{font-size:clamp(34px,5vw,58px);line-height:1.07;letter-spacing:-2px}
+.final-cta p{max-width:590px;margin:17px auto 27px;color:#ded5ff;font-size:14px}
+.final-cta .btn{background:white;color:#5033b5}
+.footer{padding:45px 0 30px;background:var(--surface);border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer p{font-size:11px;color:var(--muted);margin-top:10px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:var(--muted);font-weight:750}
+.footer-bottom{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+.floating-box{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  width:61px;height:61px;border-radius:20px;
+  display:grid;place-items:center;font-size:29px;color:white;
+  background:linear-gradient(140deg,#6848dc,#a78bfa);
+  box-shadow:0 12px 34px rgba(91,58,191,.4);
+  border:2px solid rgba(255,255,255,.65);
+  transition:.2s;
+}
+.floating-box:hover{transform:translateY(-5px) rotate(-5deg)}
+.floating-box span{filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.back-top{
+  position:fixed;right:31px;bottom:96px;z-index:89;
+  width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;
+  box-shadow:var(--shadow);display:none;
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+ .nav-links{display:none}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero-copy>p{margin:auto}
+ .hero-actions,.hero-proof{justify-content:center}
+ .hero-visual{min-height:420px}
+ .modules-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .container{width:min(100% - 28px,1160px)}
+ .nav-inner{height:67px}
+ .brand-name{font-size:16px}
+ .brand-mark{width:38px;height:38px}
+ .nav-buy{display:none}
+ .hero{padding:120px 0 55px;min-height:auto}
+ .hero-copy h1{font-size:45px;letter-spacing:-2.5px}
+ .hero-copy>p{font-size:14px}
+ .hero-visual{min-height:360px}
+ .orbit{width:310px;height:310px}
+ .hero-product{width:min(340px,95%);padding:20px}
+ .label-one{right:0}.label-two{left:0}
+ .stat-strip{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .stat{padding:17px}
+ .stat strong{font-size:22px}
+ .section{padding:65px 0}
+ .intro-grid,.steps{grid-template-columns:1fr}
+ .modules-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .module-card{padding:16px}
+ .module-card p{font-size:11px}
+ .feature-grid{grid-template-columns:1fr}
+ .price-card{padding:34px 20px}
+ .price-value{font-size:58px}
+ .price-includes{grid-template-columns:1fr}
+ .footer-top{display:block}
+ .footer-links{margin-top:20px}
+ .floating-box{right:15px;bottom:15px;width:55px;height:55px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="SoloDS Box home">
+      <span class="brand-mark">▣</span>
+      <span class="brand-name">soloDS <span>Box</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#modules">Modules</a>
+      <a href="#features">60 Features</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme" title="Switch theme">☾</button>
+      <a class="btn btn-primary nav-buy" href="https://softappweber.github.io/sushantcoder/?price=300">Get Box · ₹300</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">A more considered digital workspace</span>
+      <h1>Your digital life.<br><span class="gradient-text">One intelligent space.</span></h1>
+      <p>
+        Your files, photos, notes, creative tools, learning resources and everyday utilities
+        deserve more than a scattered collection of tabs. Bring them together in
+        one browser-based workspace: soloDS Box.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://softappweber.github.io/sushantcoder/?price=300">Get lifetime access · ₹300 ↗</a>
+        <a class="btn btn-secondary" href="#modules">Explore the 16 modules ↓</a>
+      </div>
+      <div class="hero-proof">
+        <span class="proof-item"><b>✓</b> One-time payment</span>
+        <span class="proof-item"><b>✓</b> No recurring subscription</span>
+        <span class="proof-item"><b>✓</b> Browser-based access</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Illustration of SoloDS Box workspace">
+      <div class="orbit"></div>
+      <div class="floating-label label-one">✦ 16 integrated modules</div>
+      <div class="floating-label label-two">◈ One lifetime price</div>
+      <div class="hero-product">
+        <div class="product-top">
+          <div class="product-brand"><span class="brand-mark">▣</span> soloDS Box</div>
+          <span class="live-pill">YOUR WORKSPACE</span>
+        </div>
+        <div class="product-title">Everything has a place.</div>
+        <div class="product-caption">A practical home for your digital everyday.</div>
+        <div class="product-tiles">
+          <div class="product-tile"><span class="tile-icon">📁</span><b>File workspace</b><small>Organise your files</small></div>
+          <div class="product-tile"><span class="tile-icon">🧰</span><b>Utility Studio</b><small>Tools for daily tasks</small></div>
+          <div class="product-tile"><span class="tile-icon">🎓</span><b>Learning World</b><small>Explore knowledge</small></div>
+          <div class="product-tile"><span class="tile-icon">🎵</span><b>Music World</b><small>Discover audio</small></div>
+          <div class="product-tile"><span class="tile-icon">📰</span><b>Global News</b><small>Explore headlines</small></div>
+          <div class="product-tile"><span class="tile-icon">💻</span><b>Developer World</b><small>Create and preview</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stat-strip">
+    <div class="stat"><strong>16</strong><span>Integrated modules</span></div>
+    <div class="stat"><strong>60</strong><span>Feature highlights</span></div>
+    <div class="stat"><strong>₹300</strong><span>One-time payment</span></div>
+    <div class="stat"><strong>Lifetime</strong><span>Access to purchased edition</span></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">A different way to organise your digital day</span>
+      <h2>Less app-hopping.<br><span class="gradient-text">More getting things done.</span></h2>
+      <p>SoloDS Box brings useful browser-based tools into a single, coherent destination.</p>
+    </div>
+    <div class="intro-grid">
+      <article class="intro-card"><span class="intro-icon">🗂️</span><h3>A home for your digital things</h3><p>Keep supported files, notes, bookmarks and links organised in one workspace.</p></article>
+      <article class="intro-card"><span class="intro-icon">🧩</span><h3>Tools with a purpose</h3><p>Use dedicated modules for productivity, learning, media, creativity and everyday utilities.</p></article>
+      <article class="intro-card"><span class="intro-icon">🌐</span><h3>Designed for the browser</h3><p>Open your personal Box from a compatible browser on supported phones, tablets and computers.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modules">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">The SoloDS ecosystem</span>
+      <h2>16 modules. <span class="gradient-text">One destination.</span></h2>
+      <p>Each module gives your workspace a different capability. Explore the collection.</p>
+    </div>
+    <div class="modules-grid" id="modulesGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">The feature catalogue</span>
+      <h2>60 ways to make your workspace <span class="gradient-text">more useful.</span></h2>
+      <p>A transparent overview of the core workspace and its 16 companion modules.</p>
+    </div>
+    <div class="feature-toolbar">
+      <p>Feature highlights are grouped by the module they belong to.</p>
+      <span class="feature-count">60 FEATURE HIGHLIGHTS</span>
+    </div>
+    <div class="feature-grid" id="featureGrid"></div>
+    <div class="note">
+      <b>Feature transparency:</b> These are product capabilities and module highlights, not a promise that every external service, website, media source or device-specific function will work in every region or browser. Features that depend on a third-party provider, permissions, compatible hardware or an enabled service remain subject to those requirements.
+    </div>
+  </div>
+</section>
+
+<section class="section comparison-section" id="comparison">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Choose with perspective</span>
+      <h2>How does soloDS Box compare?</h2>
+      <p>Different products solve different problems. This comparison focuses on their role, pricing and the SoloDS proposition.</p>
+    </div>
+    <div class="comparison-box">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>What you are comparing</th>
+            <th>Google Drive</th>
+            <th>WhatsApp</th>
+            <th>Telegram</th>
+            <th>iCloud+</th>
+            <th class="ours">soloDS Box</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="price-row">
+            <td>Entry price in India</td>
+            <td>Free tier; Google One plans extra</td>
+            <td>Free personal service</td>
+            <td>Free tier; Premium paid</td>
+            <td>Free tier; iCloud+ paid</td>
+            <td class="ours">₹300 once</td>
+          </tr>
+          <tr>
+            <td>Example paid plan</td>
+            <td>Google One 100 GB</td>
+            <td>Not applicable</td>
+            <td>Telegram Premium</td>
+            <td>iCloud+ 50 GB</td>
+            <td class="ours">SoloDS Box lifetime access</td>
+          </tr>
+          <tr>
+            <td>Example India price</td>
+            <td>₹149/month*</td>
+            <td>Free*</td>
+            <td>₹319/month*</td>
+            <td>₹75/month*</td>
+            <td class="ours">₹300 one-time</td>
+          </tr>
+          <tr>
+            <td>Primary purpose</td>
+            <td>Cloud storage and collaboration</td>
+            <td>Messaging and calls</td>
+            <td>Messaging and communities</td>
+            <td>Apple cloud services</td>
+            <td class="ours">Personal browser workspace</td>
+          </tr>
+          <tr>
+            <td>File organisation</td>
+            <td>✓</td><td>Media in chats</td><td>Media in chats</td><td>✓</td><td class="ours">✓ Workspace tools</td>
+          </tr>
+          <tr>
+            <td>Dedicated utility tools</td>
+            <td>Limited</td><td>Not its focus</td><td>Not its focus</td><td>Not its focus</td><td class="ours">✓ Utility Studio</td>
+          </tr>
+          <tr>
+            <td>Developer playground</td>
+            <td>Not its focus</td><td>—</td><td>—</td><td>—</td><td class="ours">✓ Developer World</td>
+          </tr>
+          <tr>
+            <td>Learning and discovery modules</td>
+            <td>Separate services</td><td>—</td><td>Channels</td><td>Separate services</td><td class="ours">✓ Dedicated modules</td>
+          </tr>
+          <tr>
+            <td>Media and radio discovery</td>
+            <td>Separate services</td><td>—</td><td>Media in chats</td><td>Separate services</td><td class="ours">✓ Media modules</td>
+          </tr>
+          <tr>
+            <td>One-time SoloDS access payment</td>
+            <td>—</td><td>—</td><td>—</td><td>—</td><td class="ours">✓ ₹300</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      *Indicative India pricing examples, not a like-for-like product comparison. Provider prices, plan availability, taxes, billing periods and promotional offers can change. WhatsApp personal use is generally free. SoloDS Box uses the customer's own connected cloud account and does not include extra cloud storage.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container why-grid">
+    <div class="why-copy">
+      <span class="eyebrow">The SoloDS point of view</span>
+      <h2>Why soloDS Box Beats <span class="gradient-text">Everything Else</span></h2>
+      <p>
+        Google Drive, WhatsApp, Telegram and iCloud are established services with their own strengths.
+        They are not all the same kind of product—and none is a direct substitute for every tool in a personal workspace.
+      </p>
+      <p>
+        SoloDS Box takes a different approach: one browser-based destination that brings together
+        file organisation, utilities, media discovery, learning and creative tools.
+      </p>
+      <p>
+        Your connected Google Drive remains your storage provider. Google account permissions,
+        storage quota and Google's terms continue to apply. SoloDS Box does not claim ownership
+        of your cloud account or provide additional Drive capacity.
+      </p>
+    </div>
+    <div class="why-quote">
+      <blockquote>
+        “Google Drive, WhatsApp, Telegram, iCloud — they all cost more, give less, and own your data. We don't.”
+      </blockquote>
+      <small>SoloDS positioning statement. Competitor services have different pricing and capabilities; see the comparison above. Your connected cloud provider's terms still apply to your stored files.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Getting started</span>
+      <h2>Three steps from purchase to your workspace.</h2>
+      <p>A straightforward browser-based experience.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="step-num">1</div><h3>Purchase your edition</h3><p>Complete the one-time ₹300 purchase and follow the access instructions supplied with your order.</p></article>
+      <article class="step"><div class="step-num">2</div><h3>Connect your cloud</h3><p>Use the supported Google authorisation flow and review the permissions requested by the application.</p></article>
+      <article class="step"><div class="step-num">3</div><h3>Open your Box</h3><p>Visit your personal Box link in a compatible browser and explore the available workspace modules.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing-area" id="pricing">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">One clear price</span>
+      <h2>Premium utility. <span class="gradient-text">Without a subscription.</span></h2>
+      <p>No confusing tier ladder. One lifetime access price for the purchased SoloDS Box edition.</p>
+    </div>
+    <div class="price-card">
+      <div class="price-ribbon">One plan · Complete edition</div>
+      <h3>soloDS Box Lifetime</h3>
+      <p class="price-sub">Your personal browser-based digital workspace</p>
+      <div class="price-value">₹300 <small>INR</small></div>
+      <div class="price-once">ONE-TIME PAYMENT · NO MONTHLY SUBSCRIPTION</div>
+      <div class="price-includes">
+        <span>Core personal workspace</span>
+        <span>16 companion modules</span>
+        <span>60 feature highlights</span>
+        <span>Light and Dark appearance</span>
+        <span>Browser-based access</span>
+        <span>Available module updates</span>
+        <span>Use on supported devices</span>
+        <span>No recurring SoloDS fee</span>
+      </div>
+      <a class="btn btn-primary" href="https://softappweber.github.io/sushantcoder/?price=300">Get soloDS Box — ₹300 ↗</a>
+      <p class="price-disclaimer">
+        ₹300 is the SoloDS Box access price. It does not buy or add Google Drive storage.
+        Your connected Google account, storage quota, permissions and provider terms apply.
+        Confirm edition details and applicable terms at checkout.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Clarity before checkout</span>
+      <h2>Frequently asked questions.</h2>
+      <p>Useful answers, without hiding the important details.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Is ₹300 a one-time payment?</summary><p>Yes. The advertised SoloDS Box access price is ₹300 once for lifetime access to the purchased edition. It is not a monthly subscription.</p></details>
+      <details class="faq-item"><summary>Does SoloDS Box include cloud storage?</summary><p>No additional cloud storage is bundled with the ₹300 price. The current Drive-connected workflow uses your own Google Drive account and its available storage quota.</p></details>
+      <details class="faq-item"><summary>Do I need to install a desktop application?</summary><p>The product is designed for browser-based use. Open your personal SoloDS Box link in a compatible browser. Device and browser support may affect individual features.</p></details>
+      <details class="faq-item"><summary>Can I use it on my phone and computer?</summary><p>You can open your Box link on supported mobile and desktop browsers. A new device or browser may require Google authorisation again.</p></details>
+      <details class="faq-item"><summary>What are the 16 modules?</summary><p>File Drop, Theatre World, World Radio, Themes, Utility Studio, Learning World, Global News, Music World, Scan Pro, QR Studio, Digital Library, File Toolkit, Developer World, World Explorer, Personal Workspace and One-Click Mail.</p></details>
+      <details class="faq-item"><summary>Does SoloDS Box support Box-to-Box sharing?</summary><p>No. Box-to-Box sharing is not offered as a product feature and is not included in this page's feature list.</p></details>
+      <details class="faq-item"><summary>Can I switch between Light and Dark themes?</summary><p>Yes. This sales page starts in Light mode. Use the theme button in the navigation bar to switch to Dark mode or back to Light mode.</p></details>
+      <details class="faq-item"><summary>Are all third-party media sources guaranteed to work?</summary><p>No. External websites and media providers may change their availability, embed policies, regional access or terms. Their services remain subject to their own rules.</p></details>
+      <details class="faq-item"><summary>Does the ₹300 include a Google One subscription?</summary><p>No. Google One is a separate Google service. Any Google storage upgrade is purchased separately from Google.</p></details>
+      <details class="faq-item"><summary>Where can I get purchase and access details?</summary><p>Use the checkout link on this page and follow the instructions presented with your purchase.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2>Your digital world.<br>One thoughtful workspace.</h2>
+    <p>Explore 16 modules and 60 feature highlights in a browser-based workspace—with one ₹300 lifetime access payment.</p>
+    <a class="btn" href="https://softappweber.github.io/sushantcoder/?price=300">Get soloDS Box — ₹300 Lifetime ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark">▣</span><span class="brand-name">soloDS <span>Box</span></span></a>
+        <p>A personal digital workspace by soloDS.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#modules">Modules</a>
+        <a href="#features">Features</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 soloDS Box. All rights reserved.</p>
+      <p>Google, Google Drive, WhatsApp, Telegram and iCloud are trademarks or services of their respective owners. soloDS Box is an independent product and is not affiliated with those companies.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<a class="floating-box" href="#top" aria-label="SoloDS Box — back to top" title="soloDS Box"><span>▣</span></a>
+
+<script>
+/* Theme switcher: Light is the default on every fresh visit. */
+(function(){
+  const root=document.documentElement;
+  const toggle=document.getElementById('themeToggle');
+  let theme='light';
+  function applyTheme(next){
+    theme=next;
+    root.setAttribute('data-theme',theme);
+    toggle.textContent=theme==='light'?'☾':'☀';
+    toggle.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme');
+    document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f7f7fc':'#0c0b13';
+  }
+  applyTheme('light');
+  toggle.addEventListener('click',()=>applyTheme(theme==='light'?'dark':'light'));
+})();
+
+/* The 16 repository modules. */
+const modules=[
+ {n:"01",icon:"📥",name:"File Drop",desc:"A focused file intake and upload experience.",tag:"File workflow"},
+ {n:"02",icon:"🎬",name:"Theatre World",desc:"A media discovery and viewing destination for supported sources.",tag:"Entertainment"},
+ {n:"03",icon:"📻",name:"World Radio",desc:"Explore radio listening destinations and stations.",tag:"Audio discovery"},
+ {n:"04",icon:"🎨",name:"Themes",desc:"Personalise the workspace with the available visual themes.",tag:"Personalisation"},
+ {n:"05",icon:"🧰",name:"Utility Studio",desc:"A collection of practical everyday browser utilities.",tag:"Productivity"},
+ {n:"06",icon:"🎓",name:"Learning World",desc:"Explore learning resources and educational destinations.",tag:"Learning"},
+ {n:"07",icon:"📰",name:"Global News",desc:"A dedicated place to explore news from around the world.",tag:"Discovery"},
+ {n:"08",icon:"🎵",name:"Music World",desc:"Music discovery and supported audio playback tools.",tag:"Music"},
+ {n:"09",icon:"📷",name:"Scan Pro",desc:"Camera and image-oriented scanning tools where supported.",tag:"Capture"},
+ {n:"10",icon:"▦",name:"QR Studio",desc:"Create and work with QR codes using the available tools.",tag:"Creation"},
+ {n:"11",icon:"📚",name:"Digital Library",desc:"A destination for digital reading and library resources.",tag:"Knowledge"},
+ {n:"12",icon:"🗜️",name:"File Toolkit",desc:"Useful file operations including archive and batch tools.",tag:"File management"},
+ {n:"13",icon:"💻",name:"Developer World",desc:"A browser-based environment for working with web code.",tag:"Development"},
+ {n:"14",icon:"🌍",name:"World Explorer",desc:"Explore countries and geographical information.",tag:"Exploration"},
+ {n:"15",icon:"📝",name:"Personal Workspace",desc:"A dedicated space for personal productivity and organisation.",tag:"Personal"},
+ {n:"16",icon:"✉️",name:"One-Click Mail",desc:"A convenient entry point for supported email workflows.",tag:"Communication"}
+];
+document.getElementById('modulesGrid').innerHTML=modules.map(m=>`
+  <article class="module-card">
+    <span class="module-number">MODULE ${m.n}</span>
+    <div class="module-icon">${m.icon}</div>
+    <h3>${m.name}</h3>
+    <p>${m.desc}</p>
+    <span class="module-tag">${m.tag}</span>
+  </article>
+`).join('');
+
+/*
+  Exactly 60 feature highlights.
+  Core workspace: 12
+  16 modules: 3 highlights each = 48
+  Total: 60
+*/
+const features=[
+ {group:"Core Workspace",items:[
+  ["Personal dashboard","A central starting point for your Box workspace."],
+  ["Google Drive connection","Connect your own Google account through the supported authorisation flow."],
+  ["File and folder browsing","Browse supported content in your connected cloud workspace."],
+  ["File upload","Upload supported files through the browser interface."],
+  ["File download","Download supported files from your workspace."],
+  ["File preview","Preview supported file formats where browser support permits."],
+  ["Photo organisation","Keep photo content accessible in your workspace."],
+  ["Quick notes","Capture useful written notes and information."],
+  ["Bookmark collection","Keep useful web destinations together."],
+  ["Saved links","Organise URLs for convenient access."],
+  ["PIN-protected areas","Use the available PIN protection for supported protected areas."],
+  ["Personal access link","Open your assigned SoloDS Box URL in a compatible browser."]
+ ]},
+ {group:"File Drop",items:[
+  ["Browser file intake","Use the dedicated File Drop module."],
+  ["Upload workflow","Send supported files through the available upload workflow."],
+  ["Connected Drive storage","Use the connected cloud storage workflow."]
+ ]},
+ {group:"Theatre World",items:[
+  ["Media destination","Open the dedicated Theatre World module."],
+  ["Supported video sources","Explore video sources supported by the current module."],
+  ["Browser playback","Use compatible browser playback and embed options."]
+ ]},
+ {group:"World Radio",items:[
+  ["Radio discovery","Explore radio listening destinations."],
+  ["Station access","Open supported station destinations."],
+  ["Browser listening","Listen where station streams and browser support permit."]
+ ]},
+ {group:"Themes",items:[
+  ["Theme selection","Choose from the available workspace appearance options."],
+  ["Visual personalisation","Adjust the look of the SoloDS experience."],
+  ["Consistent interface","Use the theme system across supported areas."]
+ ]},
+ {group:"Utility Studio",items:[
+  ["Everyday utilities","Access a collection of practical browser tools."],
+  ["Calculator-style tools","Use supported calculation utilities."],
+  ["Clock and utility tools","Access available time and utility interfaces."]
+ ]},
+ {group:"Learning World",items:[
+  ["Learning discovery","Explore educational destinations."],
+  ["Course resources","Open supported course and learning resources."],
+  ["Knowledge exploration","Find learning opportunities through the module."]
+ ]},
+ {group:"Global News",items:[
+  ["News discovery","Explore news destinations in one module."],
+  ["Global coverage","Access supported sources from different regions."],
+  ["News reading","Open available stories and publisher pages."]
+ ]},
+ {group:"Music World",items:[
+  ["Music discovery","Explore supported music destinations."],
+  ["Audio queue","Use the available playback queue."],
+  ["Audio controls","Access supported playback and audio controls."]
+ ]},
+ {group:"Scan Pro",items:[
+  ["Camera-based workflow","Use supported camera-enabled scanning features."],
+  ["Image input","Work with supported image inputs."],
+  ["Scan interface","Access the dedicated Scan Pro workspace."]
+ ]},
+ {group:"QR Studio",items:[
+  ["QR creation","Create QR codes using available tools."],
+  ["Link-to-QR workflow","Turn supported link information into QR output."],
+  ["QR utility interface","Use the dedicated QR Studio module."]
+ ]},
+ {group:"Digital Library",items:[
+  ["Digital reading destination","Open the Digital Library module."],
+  ["Library discovery","Explore supported digital library resources."],
+  ["Knowledge access","Reach available reading and reference destinations."]
+ ]},
+ {group:"File Toolkit",items:[
+  ["Batch file operations","Use supported batch file-management tools."],
+  ["ZIP creation","Create ZIP archives from supported files."],
+  ["ZIP extraction","Extract supported archive files."]
+ ]},
+ {group:"Developer World",items:[
+  ["HTML editing","Work with HTML in the browser-based developer module."],
+  ["CSS editing","Write and adjust CSS in the available editor."],
+  ["Live preview","Preview supported web code in the module."]
+ ]},
+ {group:"World Explorer",items:[
+  ["World atlas","Explore the available world geography interface."],
+  ["Country exploration","Open country information and destinations."],
+  ["Geographic discovery","Explore places through the module."]
+ ]},
+ {group:"Personal Workspace",items:[
+  ["Personal organisation","Use a dedicated area for personal work."],
+  ["Workspace tools","Access the supported personal productivity interface."],
+  ["Focused working area","Keep personal tasks and resources in one destination."]
+ ]},
+ {group:"One-Click Mail",items:[
+  ["Mail access point","Open the One-Click Mail module."],
+  ["Email workflow shortcut","Reach supported email destinations conveniently."],
+  ["Browser-based mail access","Use compatible email services in the browser."]
+ ]}
+];
+
+let featureNumber=0;
+const featureMarkup=[];
+features.forEach(group=>{
+  group.items.forEach(item=>{
+    featureNumber++;
+    featureMarkup.push(`
+      <article class="feature-card">
+        <span class="feature-index">${String(featureNumber).padStart(2,'0')}</span>
+        <div><h3>${item[0]}</h3><p>${item[1]}</p></div>
+      </article>
+    `);
+  });
+});
+document.getElementById('featureGrid').innerHTML=featureMarkup.join('');
+if(featureNumber!==60){
+  console.error('Feature catalogue count mismatch:',featureNumber);
+}
+
+/* Back-to-top helper. */
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  backTop.classList.toggle('show',window.scrollY>550);
+},{passive:true});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+
+<!-- Original SoloDS Visit Monitor tracking script preserved from the previous index file. -->
+<script>
+(function(){
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzWQaBC_uqjIi4JFLT1Ry5jVbw_zIH-Mo9t3LUd7WGfBRX0rqnqOHZbdZYgzTqRc1q4g/exec';
+  var ua = navigator.userAgent;
+  var device = /Mobile|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
+  var browser = 'Unknown';
+  if(/Edg/i.test(ua)) browser = 'Edge';
+  else if(/Firefox/i.test(ua)) browser = 'Firefox';
+  else if(/Chrome/i.test(ua)) browser = 'Chrome';
+  else if(/Safari/i.test(ua)) browser = 'Safari';
+  var os = 'Unknown';
+  if(/Windows/i.test(ua)) os = 'Windows';
+  else if(/Mac/i.test(ua)) os = 'MacOS';
+  else if(/Linux/i.test(ua)) os = 'Linux';
+  else if(/Android/i.test(ua)) os = 'Android';
+  else if(/iPhone|iPad/i.test(ua)) os = 'iOS';
+
+  fetch('https://ipapi.co/json/')
+    .then(function(r){return r.json();})
+    .then(function(geo){
+      var form = new URLSearchParams();
+      form.append('action','track_visit');
+      form.append('data',JSON.stringify({
+        page:'landing',
+        url:window.location.href,
+        referrer:document.referrer||'direct',
+        ip:geo.ip||'Unknown',
+        device:device,
+        browser:browser,
+        os:os,
+        location:(geo.city||'')+', '+(geo.country_name||'')
+      }));
+      return fetch(SCRIPT_URL,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:form.toString()
+      });
+    })
+    .catch(function(){
+      var form = new URLSearchParams();
+      form.append('action','track_visit');
+      form.append('data',JSON.stringify({
+        page:'landing',
+        url:window.location.href,
+        referrer:document.referrer||'direct',
+        ip:'Unknown',
+        device:device,
+        browser:browser,
+        os:os,
+        location:'Unknown'
+      }));
+      fetch(SCRIPT_URL,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:form.toString()
+      });
+    });
+})();
+</script>
+
+</body>
+</html>
