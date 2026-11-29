@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>soloDS Box — Your Entire Digital World. ₹300 Lifetime.</title>
+<meta name="description" content="soloDS Box is your personal cloud, live studio, music world, and file toolkit. One short link. Zero subscriptions. ₹300 lifetime.">
+<style>
+/* ================= THEME TOKENS ================= */
+:root, [data-theme="midnight"]{
+  --bg:#07070c; --bg-alt:#0b0b12; --surface:#131318; --surface-2:#0f0f14;
+  --border:#23232e; --border-soft:#1a1a22; --text:#f5f5f7; --text-muted:#a1a1aa;
+  --text-dim:#6b6b76; --brand:#8b5cf6; --brand-2:#6366f1; --brand-soft:#c4b5fd;
+  --brand-glow:rgba(139,92,246,0.45); --brand-tint:rgba(139,92,246,0.10);
+  --accent-win:#6ee7a8; --accent-lose:#ff7a7a; --nav-bg:rgba(7,7,12,0.85);
+  --hero-grad-1:#e0d4ff; --hero-grad-2:#a78bfa; --hero-grad-3:#6366f1;
+  --shadow-card:0 25px 60px rgba(139,92,246,0.12); --radius:20px;
+}
+[data-theme="light"]{
+  --bg:#f7f7fb; --bg-alt:#ffffff; --surface:#ffffff; --surface-2:#fbfbfe;
+  --border:#e4e4ee; --border-soft:#eeeef5; --text:#14141c; --text-muted:#55556a;
+  --text-dim:#8a8a9c; --brand:#6d28d9; --brand-2:#4f46e5; --brand-soft:#7c3aed;
+  --brand-glow:rgba(109,40,217,0.30); --brand-tint:rgba(109,40,217,0.07);
+  --accent-win:#0f9d63; --accent-lose:#d92d20; --nav-bg:rgba(255,255,255,0.88);
+  --hero-grad-1:#4c1d95; --hero-grad-2:#6d28d9; --hero-grad-3:#4f46e5;
+  --shadow-card:0 25px 60px rgba(109,40,217,0.12); --radius:20px;
+}
+[data-theme="emerald"]{
+  --bg:#04120e; --bg-alt:#061a14; --surface:#0a211b; --surface-2:#081c16;
+  --border:#17413a; --border-soft:#0f2f28; --text:#eefdf7; --text-muted:#9ec9bc;
+  --text-dim:#5f8f81; --brand:#10b981; --brand-2:#0d9488; --brand-soft:#6ee7b7;
+  --brand-glow:rgba(16,185,129,0.40); --brand-tint:rgba(16,185,129,0.10);
+  --accent-win:#6ee7b7; --accent-lose:#fb7185; --nav-bg:rgba(4,18,14,0.85);
+  --hero-grad-1:#bbf7d0; --hero-grad-2:#34d399; --hero-grad-3:#0d9488;
+  --shadow-card:0 25px 60px rgba(16,185,129,0.14); --radius:20px;
+}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+  overflow-x:hidden; line-height:1.6; transition:background .45s ease, color .45s ease;
+}
+a{text-decoration:none;color:inherit}
+section{padding:100px 48px;max-width:1240px;margin:auto}
+.section-title{
+  text-align:center;font-size:40px;font-weight:800;margin-bottom:14px;letter-spacing:-1.5px;
+  background:linear-gradient(135deg,var(--text),var(--text-muted));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-sub{
+  text-align:center;color:var(--text-dim);font-size:17px;margin-bottom:60px;
+  max-width:640px;margin-left:auto;margin-right:auto;line-height:1.7;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--nav-bg); backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border-soft); transition:background .45s;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo span{font-size:30px;filter:drop-shadow(0 5px 15px var(--brand-glow));}
+.nav-text{font-size:19px;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--brand-soft),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+.theme-switch{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px;border-radius:50px;}
+.theme-dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .25s;}
+.theme-dot[data-theme-btn="midnight"]{background:linear-gradient(135deg,#8b5cf6,#3b0764)}
+.theme-dot[data-theme-btn="light"]{background:linear-gradient(135deg,#ffffff,#c7c7d9)}
+.theme-dot[data-theme-btn="emerald"]{background:linear-gradient(135deg,#34d399,#065f46)}
+.theme-dot:hover{transform:scale(1.15)}
+.theme-dot.active{border-color:var(--text);box-shadow:0 0 0 3px var(--brand-tint)}
+
+.nav-cta{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;border:0;padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px var(--brand-glow);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px var(--brand-glow)}
+
+/* ================= HERO ================= */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:150px 24px 90px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1200px;height:1200px;background:radial-gradient(circle,var(--brand-tint),transparent 70%);pointer-events:none;animation:pulseGlow 8s ease-in-out infinite;}
+@keyframes pulseGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.hero-content{max-width:960px;position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:9px 20px;border:1px solid var(--brand);border-radius:50px;font-size:12px;color:var(--brand-soft);margin-bottom:24px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;background:var(--brand-tint);}
+.hero h1{font-size:62px;font-weight:900;line-height:1.05;letter-spacing:-2.5px;margin-bottom:20px;background:linear-gradient(135deg,var(--hero-grad-1),var(--hero-grad-2),var(--hero-grad-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:19px;color:var(--text-muted);line-height:1.8;margin-bottom:38px;max-width:680px;margin-left:auto;margin-right:auto;}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;border:0;padding:18px 42px;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;transition:all .3s;display:inline-block;box-shadow:0 8px 25px var(--brand-glow);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px var(--brand-glow)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:18px 42px;border-radius:16px;font-size:17px;font-weight:600;cursor:pointer;transition:all .3s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-soft);background:var(--brand-tint)}
+
+/* ================= FEATURE GRID ================= */
+.use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.use-card{background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:var(--radius);padding:34px;transition:all .35s;position:relative;overflow:hidden;}
+.use-card:hover{border-color:var(--brand);transform:translateY(-8px);box-shadow:var(--shadow-card)}
+.use-icon{font-size:44px;margin-bottom:20px;display:inline-block}
+.use-card h3{font-size:19px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.use-card p{font-size:14.5px;color:var(--text-dim);line-height:1.75}
+
+/* ================= VIDEO SECTION ================= */
+.video-wrapper{max-width:900px;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--surface);aspect-ratio:16/9;position:relative;box-shadow:var(--shadow-card);}
+.video-wrapper iframe,.video-wrapper video{width:100%;height:100%;border:0;display:block;object-fit:cover;}
+.video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-dim);text-align:center;padding:20px;}
+.video-placeholder .icon{font-size:56px;margin-bottom:12px;opacity:.7;}
+
+/* ================= COMPARISON ================= */
+.compare-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--border);background:var(--surface-2);box-shadow:var(--shadow-card);}
+table.compare{width:100%;border-collapse:collapse;min-width:800px;}
+table.compare th,table.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--border-soft);font-size:14px;}
+table.compare th{background:var(--brand-tint);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--brand-soft);}
+table.compare tr:last-child td{border-bottom:none}
+table.compare td.win{color:var(--accent-win);font-weight:700;text-align:center;}
+table.compare td.lose{color:var(--accent-lose);text-align:center;}
+table.compare .highlight{background:var(--brand-tint);}
+
+/* ================= PRICING ================= */
+.pricing-single{max-width:520px;margin:0 auto}
+.price-card{background:linear-gradient(160deg,var(--brand-tint),var(--surface-2));border:2px solid var(--brand);border-radius:28px;padding:52px 40px;position:relative;transition:all .35s;box-shadow:var(--shadow-card);}
+.price-card:hover{transform:translateY(-6px)}
+.price-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;padding:8px 24px;border-radius:50px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 25px var(--brand-glow);}
+.price-card h3{font-size:26px;margin-bottom:10px;font-weight:800}
+.price{font-size:64px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--brand-soft),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2.5px;}
+.price span{font-size:18px;font-weight:400;color:var(--text-dim);-webkit-text-fill-color:var(--text-dim);letter-spacing:0}
+.feature-list{list-style:none;margin-bottom:40px;text-align:left;max-height:380px;overflow-y:auto;padding-right:10px;}
+.feature-list::-webkit-scrollbar{width:6px;}
+.feature-list::-webkit-scrollbar-thumb{background:var(--brand);border-radius:10px;}
+.feature-list li{padding:10px 0;color:var(--text-muted);font-size:14.5px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:10px;}
+.feature-list li::before{content:'✓';color:var(--brand);font-weight:800;}
+.btn-block{width:100%;text-align:center;display:block}
+
+/* ================= FAQ ================= */
+.faq-item{background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:16px;margin-bottom:14px;overflow:hidden;}
+.faq-item summary{padding:22px 28px;cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;position:relative;}
+.faq-item summary::after{content:'+';position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--brand);transition:transform .3s;}
+.faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq-item p{padding:0 28px 26px;color:var(--text-muted);font-size:15px;line-height:1.8}
+
+/* ================= FOOTER ================= */
+.footer{text-align:center;padding:50px 48px;border-top:1px solid var(--border-soft);margin-top:80px}
+.footer p{color:var(--text-dim);font-size:12.5px;margin-top:10px;}
+.footer a{color:var(--text-dim);margin:0 16px;font-size:13px;transition:color .2s;}
+.footer a:hover{color:var(--brand-soft)}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .hero h1{font-size:40px}
+  section{padding:60px 20px}
+  .section-title{font-size:30px}
+  .navbar{padding:14px 18px}
+  .theme-switch{display:none} /* Hide switcher on tiny screens to save space */
+  .price{font-size:48px}
+  .price-card{padding:36px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <span>📦</span>
+    <span class="nav-text">soloDS Box</span>
+  </div>
+  <div class="nav-right">
+    <div class="theme-switch">
+      <button class="theme-dot active" data-theme-btn="midnight" title="Midnight"></button>
+      <button class="theme-dot" data-theme-btn="light" title="Light"></button>
+      <button class="theme-dot" data-theme-btn="emerald" title="Emerald"></button>
+    </div>
+    <a href="https://softappweber.github.io/sushantcoder/?price=300" class="nav-cta">Get Box — ₹300</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">One-Time Payment • Lifetime Access • No Subscription</div>
+    <h1>Your Entire Digital World.<br>One Short Link.</h1>
+    <p>Stop renting your cloud. Store files, stream music, host a live studio, scan documents, and access 14+ powerful apps from any device. No phone number, no pairing codes, no monthly fees.</p>
+    <div class="hero-buttons">
+      <a href="https://softappweber.github.io/sushantcoder/?price=300" class="btn-primary">Get Lifetime Access — ₹300</a>
+      <a href="gallery.html" class="btn-ghost">View Screenshots</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO SECTION ===== -->
+<section id="video" style="background:var(--bg-alt);">
+  <h2 class="section-title">See It In Action</h2>
+  <p class="section-sub">Watch how easy it is to move your files, use Live Studio, and manage your digital life.</p>
+  
+  <div class="video-wrapper">
+    <!-- REPLACE THIS PLACEHOLDER WITH YOUR IFRAME OR VIDEO TAG -->
+    <div class="video-placeholder">
+      <span class="icon">▶️</span>
+      <h3 style="color:var(--text);">Product Walkthrough</h3>
+      <p style="font-size:14px; margin-top:10px;">Upload your video and replace this block.</p>
+      <code style="margin-top:15px; background:var(--brand-tint); padding:6px 12px; border-radius:8px; color:var(--brand-soft); font-size:12px;">
+        &lt;iframe src="https://www.youtube.com/embed/YOUR_ID"&gt;&lt;/iframe&gt;
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CORE FEATURES (The Apps) ===== -->
+<section id="features">
+  <h2 class="section-title">More Than Just Storage</h2>
+  <p class="section-sub">soloDS Box replaces 10 different apps. Everything you need, built directly into your personal cloud.</p>
+  <div class="use-grid">
+    <div class="use-card"><div class="use-icon">🚀</div><h3>File Drop</h3><p>Instantly send files from PC to Mobile. No WhatsApp, no cables, no logins. Just drop it in your Box.</p></div>
+    <div class="use-card"><div class="use-icon">🎙️</div><h3>Live Studio</h3><p>Capture, create, and upload. Record voice notes, take and edit photos, or create videos right in the browser.</p></div>
+    <div class="use-card"><div class="use-icon">🎬</div><h3>Theatre World</h3><p>Your personal video library. Upload, store, and stream your favourite movies and clips securely.</p></div>
+    <div class="use-card"><div class="use-icon">📻</div><h3>World Radio</h3><p>Listen to live global radio stations directly from your dashboard. No extra apps needed.</p></div>
+    <div class="use-card"><div class="use-icon">🎵</div><h3>Music World</h3><p>Turn your Google Drive into a personal Spotify. Stream your own uploaded music library anywhere.</p></div>
+    <div class="use-card"><div class="use-icon">📷</div><h3>Scan Pro</h3><p>Scan documents with your phone camera, convert them to clean PDFs, and save them directly to your Box.</p></div>
+    <div class="use-card"><div class="use-icon">🔲</div><h3>QR Studio</h3><p>Generate high-quality QR codes for links, text, or files. Download and share them instantly.</p></div>
+    <div class="use-card"><div class="use-icon">📚</div><h3>Digital Library</h3><p>Store and organize your ebooks, PDFs, and study materials. Your reading list, always with you.</p></div>
+    <div class="use-card"><div class="use-icon">🛠️</div><h3>File Toolkit</h3><p>Compress images, convert text to PDF, make ZIP files, and more. All inside the box.</p></div>
+    <div class="use-card"><div class="use-icon">🧠</div><h3>Learning World</h3><p>A dedicated space for notes, bookmarks, and educational resources to keep your mind sharp.</p></div>
+    <div class="use-card"><div class="use-icon">🌍</div><h3>Global News</h3><p>Stay updated with the latest headlines without leaving your personal dashboard.</p></div>
+    <div class="use-card"><div class="use-icon">✉️</div><h3>One-Click Mail</h3><p>Send files directly from your Box to any email address. Fast, secure, and seamless.</p></div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section id="compare" style="background:var(--bg-alt);">
+  <h2 class="section-title">Why soloDS Box Beats Everything Else</h2>
+  <p class="section-sub">Google Drive gives you a folder. We give you an entire OS. See the difference.</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align:center;">Google Drive</th>
+          <th style="text-align:center;">WhatsApp / Telegram</th>
+          <th style="text-align:center;">iCloud</th>
+          <th style="text-align:center; color:var(--brand-soft);">soloDS Box</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Price</td><td class="lose">₹1,560/year (100GB)</td><td class="lose">Free (Compressed)</td><td class="lose">₹900/year (50GB)</td><td class="win highlight">₹300 Lifetime</td></tr>
+        <tr><td>Privacy</td><td class="lose">Google scans files</td><td class="lose">Meta/Telegram servers</td><td class="lose">Apple servers</td><td class="win highlight">Your own Drive</td></tr>
+        <tr><td>Live Studio (Voice/Video)</td><td class="lose">❌</td><td class="lose">❌</td><td class="lose">❌</td><td class="win highlight">✅ Built-in</td></tr>
+        <tr><td>Theatre World (Video)</td><td class="lose">❌ Basic Player</td><td class="lose">❌</td><td class="lose">❌</td><td class="win highlight">✅ Full Library</td></tr>
+        <tr><td>World Radio / Music World</td><td class="lose">❌</td><td class="lose">❌</td><td class="lose">❌</td><td class="win highlight">✅ Streaming built-in</td></tr>
+        <tr><td>Scan Pro & QR Studio</td><td class="lose">❌</td><td class="lose">❌</td><td class="lose">❌</td><td class="win highlight">✅ Built-in Tools</td></tr>
+        <tr><td>PC ↔ Mobile Transfer</td><td>✅ (Clunky UI)</td><td>✅ (Compressed)</td><td class="lose">❌</td><td class="win highlight">✅ One Short Link</td></tr>
+        <tr><td>PIN Lock & Custom Themes</td><td class="lose">❌</td><td class="lose">❌</td><td class="lose">❌</td><td class="win highlight">✅ Fully Customizable</td></tr>
+        <tr><td>One-Time Payment</td><td class="lose">❌ Subscription</td><td class="lose">❌ Free/Limited</td><td class="lose">❌ Subscription</td><td class="win highlight">✅ Lifetime</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing">
+  <h2 class="section-title">One Plan. One Price. Lifetime.</h2>
+  <p class="section-sub">No subscriptions, no hidden fees, no surprises. Pay ₹300 once — own your digital world forever.</p>
+
+  <div class="pricing-single">
+    <div class="price-card">
+      <div class="price-badge">Lifetime Access</div>
+      <h3>soloDS Box Pro</h3>
+      <p style="color:var(--text-dim); font-size:14.5px; margin-bottom:26px;">Every app. Every feature. Complete access.</p>
+      <div class="price">₹300 <span>one-time</span></div>
+      <p style="color:var(--text-dim); font-size:14px; margin:18px 0 32px;">✓ Lifetime access • Free updates</p>
+      
+      <ul class="feature-list">
+        <!-- The massive list -->
+        <li><strong>Core Storage:</strong> 15GB Space, PC ↔ Mobile Drop</li>
+        <li><strong>Media:</strong> Live Studio, Theatre World</li>
+        <li><strong>Audio:</strong> World Radio, Music World</li>
+        <li><strong>Productivity:</strong> Scan Pro, QR Studio</li>
+        <li><strong>Organization:</strong> Digital Library, Learning World, Global News</li>
+        <li><strong>Utilities:</strong> File Toolkit, ZIP Maker, PDF Conversion</li>
+        <li><strong>Sharing:</strong> One-Click Mail, Box Contacts, Box Chat</li>
+        <li><strong>Security:</strong> Box PIN Lock, Private Google Drive Storage</li>
+        <li><strong>Customization:</strong> 10 Premium Themes, Auto Dark Mode</li>
+        <li><strong>Performance:</strong> Smart Search, File Preview, Direct Download</li>
+        <li><strong>Sync:</strong> Clipboard Sync, Smart Notifications</li>
+      </ul>
+      <a href="https://softappweber.github.io/sushantcoder/?price=300" class="btn-primary btn-block">Buy Pro — ₹300</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="background:var(--bg-alt);">
+  <h2 class="section-title">Quick Questions</h2>
+  <p class="section-sub">The essentials, answered honestly.</p>
+
+  <details class="faq-item" open="">
+    <summary>Is this really a one-time payment?</summary>
+    <p>Yes. ₹300. Pay once, use forever. No monthly fees, no yearly renewal, no hidden charges. Ever.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Where is my data stored?</summary>
+    <p>Your files stay in <strong>your own Google Drive</strong>. We don't store anything on our servers. You own your data — always.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Do I need to install an app?</summary>
+    <p>No. soloDS Box works directly in your browser — on phone, laptop, tablet, anywhere. Just open your Box link.</p>
+  </details>
+  <details class="faq-item">
+    <summary>What is the Live Studio?</summary>
+    <p>It is a special soloDS feature where you can record voice, take and edit photos, and create videos in one workspace, then send them directly to your connected Google Drive.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can I get a refund?</summary>
+    <p>Absolutely. We offer a <strong>7-day money-back guarantee</strong>. If you're not satisfied, email us and we'll refund you fully. No questions asked.</p>
+  </details>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta" style="text-align:center; padding:100px 24px; background:radial-gradient(ellipse at center,var(--brand-tint),transparent 70%);">
+  <h2 style="font-size:clamp(32px,5vw,56px); font-weight:900; letter-spacing:-2px; margin-bottom:24px; background:linear-gradient(135deg,var(--text),var(--brand-soft)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Stop Renting Your Cloud.<br>Own It Forever for ₹300.</h2>
+  <p style="color:var(--text-muted); font-size:19px; margin-bottom:40px; max-width:640px; margin-left:auto; margin-right:auto;">Google charges ₹1,560/year. iCloud charges ₹900/year. soloDS Box charges ₹300 — once, for life. Join the private cloud revolution.</p>
+  <a href="https://softappweber.github.io/sushantcoder/?price=300" class="btn-primary">Get Pro — ₹300 Lifetime</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p style="font-size:15px;color:var(--brand-soft);font-weight:700;">📦 soloDS Box — Your Personal Cloud Space</p>
+  <p class="solods">— soloDS</p>
+  <p>A Software Company</p>
+  <div style="margin-top:20px;">
+    <a href="#features">Features</a>
+    <a href="gallery.html">Screenshots</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <p style="margin-top:20px;">© 2025 soloDS Box. Built by Sushant.</p>
+</footer>
+
+<!-- ===== THEME SWITCHER (no persistence) ===== -->
+<script>
+(function(){
+  var root = document.documentElement;
+  var dots = document.querySelectorAll('.theme-dot');
+  function setTheme(name){
+    root.setAttribute('data-theme', name);
+    dots.forEach(function(d){ d.classList.toggle('active', d.getAttribute('data-theme-btn') === name); });
+  }
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ setTheme(d.getAttribute('data-theme-btn')); });
+  });
+  setTheme('midnight'); // Default reset on reload
+})();
+</script>
+
+</body>
+</html>
