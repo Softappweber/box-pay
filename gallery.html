@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gallery — soloDS Box</title>
 <style>
-/* Re-using the exact same theme tokens from index.html for consistency */
+/* ================= THEME TOKENS (same as index) ================= */
 :root, [data-theme="midnight"]{
   --bg:#07070c; --bg-alt:#0b0b12; --surface:#131318; --surface-2:#0f0f14;
   --border:#23232e; --border-soft:#1a1a22; --text:#f5f5f7; --text-muted:#a1a1aa;
@@ -29,69 +29,113 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
-  line-height:1.6; transition:background .45s ease;
+  line-height:1.6; transition:background .45s ease, color .45s ease;
 }
 a{text-decoration:none;color:inherit}
 
-/* Navbar */
+/* ================= NAVBAR ================= */
 .navbar{
   position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;
   display:flex;justify-content:space-between;align-items:center;
-  background:var(--nav-bg); backdrop-filter:blur(24px);
+  background:var(--nav-bg); backdrop-filter:blur(24px) saturate(180%);
   border-bottom:1px solid var(--border-soft); transition:background .45s;
 }
 .nav-logo{display:flex;align-items:center;gap:12px;}
-.nav-logo span{font-size:30px;}
-.nav-text{font-size:19px;font-weight:800;background:linear-gradient(135deg,var(--brand-soft),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-logo span{font-size:30px;filter:drop-shadow(0 5px 15px var(--brand-glow));}
+.nav-text{font-size:19px;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--brand-soft),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
 .theme-switch{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);padding:5px;border-radius:50px;}
 .theme-dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .25s;}
 .theme-dot[data-theme-btn="midnight"]{background:linear-gradient(135deg,#8b5cf6,#3b0764)}
 .theme-dot[data-theme-btn="light"]{background:linear-gradient(135deg,#ffffff,#c7c7d9)}
 .theme-dot[data-theme-btn="emerald"]{background:linear-gradient(135deg,#34d399,#065f46)}
+.theme-dot:hover{transform:scale(1.15)}
 .theme-dot.active{border-color:var(--text);box-shadow:0 0 0 3px var(--brand-tint)}
-.nav-cta{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;transition:all .3s;}
 
-/* Gallery Content */
-.gallery-section{padding:140px 48px 80px;max-width:1200px;margin:0 auto;}
+.nav-cta{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;border:0;padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px var(--brand-glow);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px var(--brand-glow)}
+
+/* ================= GALLERY ================= */
+.gallery-section{padding:140px 48px 80px;max-width:1240px;margin:0 auto;}
 .title{text-align:center;font-size:42px;font-weight:900;letter-spacing:-1.5px;margin-bottom:10px;background:linear-gradient(135deg,var(--text),var(--text-muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.subtitle{text-align:center;color:var(--text-dim);font-size:17px;margin-bottom:50px;}
+.subtitle{text-align:center;color:var(--text-dim);font-size:17px;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto;}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;}
-.shot-card{
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.shot-thumb{
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-  overflow:hidden; transition:all .35s; box-shadow:var(--shadow-card); position:relative;
+  overflow:hidden; cursor:pointer; transition:all .35s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2); position:relative; aspect-ratio:16/10;
 }
-.shot-card:hover{border-color:var(--brand); transform:translateY(-8px);}
-.shot-card img{width:100%;height:auto;display:block;object-fit:cover;}
-.shot-caption{padding:20px;text-align:center;}
-.shot-caption h3{font-size:18px;font-weight:700;margin-bottom:6px;}
-.shot-caption p{font-size:14px;color:var(--text-dim);}
+.shot-thumb:hover{border-color:var(--brand); transform:translateY(-6px); box-shadow:var(--shadow-card);}
+.shot-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.shot-thumb:hover img{transform:scale(1.05);}
 
-/* Placeholders (Remove when you add real images) */
-.placeholder{
-  aspect-ratio:16/10; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  background:var(--surface-2); color:var(--text-dim); border-bottom:1px solid var(--border-soft);
+/* ================= LIGHTBOX / SLIDESHOW ================= */
+.lightbox{
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;
+  background:rgba(0,0,0,0.95); backdrop-filter:blur(15px);
+  display:none; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .3s ease;
 }
-.placeholder .icon{font-size:44px;margin-bottom:10px;opacity:.6}
-.placeholder p{font-size:13px;}
+.lightbox.active{display:flex; opacity:1;}
+
+.lightbox-img{
+  max-width:90vw; max-height:85vh;
+  object-fit:contain; border-radius:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.8);
+  transition:opacity .2s;
+}
+
+/* Controls */
+.lb-close{
+  position:absolute; top:24px; right:32px;
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+  color:#fff; font-size:24px; width:44px; height:44px; border-radius:50%;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,0.2); transform:rotate(90deg);}
+
+.lb-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+  color:#fff; width:56px; height:56px; border-radius:50%;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:28px; transition:all .2s; user-select:none;
+}
+.lb-nav:hover{background:var(--brand); border-color:var(--brand); transform:translateY(-50%) scale(1.08);}
+.lb-prev{left:32px;}
+.lb-next{right:32px;}
+
+.lb-counter{
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  color:#fff; font-size:14px; font-weight:600; letter-spacing:1px;
+  background:rgba(0,0,0,0.5); padding:8px 20px; border-radius:50px;
+  border:1px solid rgba(255,255,255,0.15);
+}
 
 .back-btn{
-  display:inline-flex; align-items:center; gap:8px; margin-top:40px;
+  display:inline-flex; align-items:center; gap:8px; margin-top:50px;
   padding:14px 28px; border-radius:12px; font-weight:700; font-size:15px;
   background:var(--surface); border:1px solid var(--border); color:var(--text);
   transition:all .3s;
 }
 .back-btn:hover{border-color:var(--brand); color:var(--brand-soft); background:var(--brand-tint);}
 
+/* ================= RESPONSIVE ================= */
 @media(max-width:768px){
   .gallery-section{padding:120px 20px 60px;}
   .title{font-size:32px;}
   .navbar{padding:14px 20px;}
   .theme-switch{display:none;}
+  .lb-nav{width:44px;height:44px;font-size:22px;}
+  .lb-prev{left:12px;} .lb-next{right:12px;}
+  .lb-close{top:16px;right:16px;width:38px;height:38px;}
 }
 </style>
 </head>
@@ -114,206 +158,29 @@ a{text-decoration:none;color:inherit}
 
 <main class="gallery-section">
   <h1 class="title">Inside soloDS Box</h1>
-  <p class="subtitle">Take a look at the dashboard, the tools, and the experience.</p>
+  <p class="subtitle">Click any screenshot to open the full slideshow.</p>
 
-  <  <div class="grid">
-    <!-- 1 -->
-    <div class="shot-card">
-      <img src="shot_1.png" alt="soloDS Box Screen 1">
-      <div class="shot-caption">
-        <h3>Dashboard</h3>
-        <p>Your entire digital world at a glance.</p>
-      </div>
-    </div>
-    <!-- 2 -->
-    <div class="shot-card">
-      <img src="shot_2.png" alt="soloDS Box Screen 2">
-      <div class="shot-caption">
-        <h3>File Drop</h3>
-        <p>Instantly send files between PC and Mobile.</p>
-      </div>
-    </div>
-    <!-- 3 -->
-    <div class="shot-card">
-      <img src="shot_3.png" alt="soloDS Box Screen 3">
-      <div class="shot-caption">
-        <h3>Live Studio</h3>
-        <p>Record voice and create videos in-browser.</p>
-      </div>
-    </div>
-    <!-- 4 -->
-    <div class="shot-card">
-      <img src="shot_4.png" alt="soloDS Box Screen 4">
-      <div class="shot-caption">
-        <h3>Theatre World</h3>
-        <p>Your personal video streaming library.</p>
-      </div>
-    </div>
-    <!-- 5 -->
-    <div class="shot-card">
-      <img src="shot_5.png" alt="soloDS Box Screen 5">
-      <div class="shot-caption">
-        <h3>World Radio</h3>
-        <p>Listen to global stations instantly.</p>
-      </div>
-    </div>
-    <!-- 6 -->
-    <div class="shot-card">
-      <img src="shot_6.png" alt="soloDS Box Screen 6">
-      <div class="shot-caption">
-        <h3>Themes</h3>
-        <p>Customize your Box with 10 premium looks.</p>
-      </div>
-    </div>
-    <!-- 7 -->
-    <div class="shot-card">
-      <img src="shot_7.png" alt="soloDS Box Screen 7">
-      <div class="shot-caption">
-        <h3>Utility Studio</h3>
-        <p>Built-in tools to get things done.</p>
-      </div>
-    </div>
-    <!-- 8 -->
-    <div class="shot-card">
-      <img src="shot_8.png" alt="soloDS Box Screen 8">
-      <div class="shot-caption">
-        <h3>Learning World</h3>
-        <p>Organize notes and educational resources.</p>
-      </div>
-    </div>
-    <!-- 9 -->
-    <div class="shot-card">
-      <img src="shot_9.png" alt="soloDS Box Screen 9">
-      <div class="shot-caption">
-        <h3>Global News</h3>
-        <p>Stay updated without leaving your dashboard.</p>
-      </div>
-    </div>
-    <!-- 10 -->
-    <div class="shot-card">
-      <img src="shot_10.png" alt="soloDS Box Screen 10">
-      <div class="shot-caption">
-        <h3>Music World</h3>
-        <p>Stream your personal music library.</p>
-      </div>
-    </div>
-    <!-- 11 -->
-    <div class="shot-card">
-      <img src="shot_11.png" alt="soloDS Box Screen 11">
-      <div class="shot-caption">
-        <h3>Scan Pro</h3>
-        <p>Scan documents straight to your Box.</p>
-      </div>
-    </div>
-    <!-- 12 -->
-    <div class="shot-card">
-      <img src="shot_12.png" alt="soloDS Box Screen 12">
-      <div class="shot-caption">
-        <h3>QR Studio</h3>
-        <p>Generate QR codes for links and files.</p>
-      </div>
-    </div>
-    <!-- 13 -->
-    <div class="shot-card">
-      <img src="shot_13.png" alt="soloDS Box Screen 13">
-      <div class="shot-caption">
-        <h3>Digital Library</h3>
-        <p>Store and read your ebooks and PDFs.</p>
-      </div>
-    </div>
-    <!-- 14 -->
-    <div class="shot-card">
-      <img src="shot_14.png" alt="soloDS Box Screen 14">
-      <div class="shot-caption">
-        <h3>File Toolkit</h3>
-        <p>Compress, convert, and ZIP files easily.</p>
-      </div>
-    </div>
-    <!-- 15 -->
-    <div class="shot-card">
-      <img src="shot_15.png" alt="soloDS Box Screen 15">
-      <div class="shot-caption">
-        <h3>One-Click Mail</h3>
-        <p>Send files directly from your Box.</p>
-      </div>
-    </div>
-    <!-- 16 -->
-    <div class="shot-card">
-      <img src="shot_16.png" alt="soloDS Box Screen 16">
-      <div class="shot-caption">
-        <h3>File Preview</h3>
-        <p>View images and documents without downloading.</p>
-      </div>
-    </div>
-    <!-- 17 -->
-    <div class="shot-card">
-      <img src="shot_17.png" alt="soloDS Box Screen 17">
-      <div class="shot-caption">
-        <h3>Smart Search</h3>
-        <p>Find any file or note in seconds.</p>
-      </div>
-    </div>
-    <!-- 18 -->
-    <div class="shot-card">
-      <img src="shot_18.png" alt="soloDS Box Screen 18">
-      <div class="shot-caption">
-        <h3>Box PIN Lock</h3>
-        <p>Keep your data secure with a 4-digit PIN.</p>
-      </div>
-    </div>
-    <!-- 19 -->
-    <div class="shot-card">
-      <img src="shot_19.png" alt="soloDS Box Screen 19">
-      <div class="shot-caption">
-        <h3>Box Contacts</h3>
-        <p>Share files directly Box-to-Box.</p>
-      </div>
-    </div>
-  </div>
-      <div class="shot-caption">
-        <h3>Main Dashboard</h3>
-        <p>All your apps in one sidebar.</p>
-      </div>
-    </div>
-
-    <!-- IMAGE 2 -->
-    <div class="shot-card">
-      <!-- Replace placeholder with: <img src="your-live-studio.png" alt="Live Studio"> -->
-      <div class="placeholder">
-        <span class="icon">🎙️</span>
-        <p>Replace with &lt;img src="shot-studio.png"&gt;</p>
-      </div>
-      <div class="shot-caption">
-        <h3>Live Studio</h3>
-        <p>Record audio, capture photos, create videos.</p>
-      </div>
-    </div>
-
-    <!-- IMAGE 3 -->
-    <div class="shot-card">
-      <!-- Replace placeholder with: <img src="your-file-drop.png" alt="File Drop"> -->
-      <div class="placeholder">
-        <span class="icon">🚀</span>
-        <p>Replace with &lt;img src="shot-drop.png"&gt;</p>
-      </div>
-      <div class="shot-caption">
-        <h3>File Drop</h3>
-        <p>Transfer files between PC and Mobile instantly.</p>
-      </div>
-    </div>
-    
-    <!-- IMAGE 4 -->
-    <div class="shot-card">
-      <!-- Replace placeholder with: <img src="your-themes.png" alt="Themes"> -->
-      <div class="placeholder">
-        <span class="icon">🎨</span>
-        <p>Replace with &lt;img src="shot-themes.png"&gt;</p>
-      </div>
-      <div class="shot-caption">
-        <h3>Custom Themes</h3>
-        <p>Personalize your Box with 10 premium themes.</p>
-      </div>
-    </div>
+  <div class="grid" id="galleryGrid">
+    <!-- Thumbnails -->
+    <div class="shot-thumb"><img src="shot_1.png" alt="Screenshot 1"></div>
+    <div class="shot-thumb"><img src="shot_2.png" alt="Screenshot 2"></div>
+    <div class="shot-thumb"><img src="shot_3.png" alt="Screenshot 3"></div>
+    <div class="shot-thumb"><img src="shot_4.png" alt="Screenshot 4"></div>
+    <div class="shot-thumb"><img src="shot_5.png" alt="Screenshot 5"></div>
+    <div class="shot-thumb"><img src="shot_6.png" alt="Screenshot 6"></div>
+    <div class="shot-thumb"><img src="shot_7.png" alt="Screenshot 7"></div>
+    <div class="shot-thumb"><img src="shot_8.png" alt="Screenshot 8"></div>
+    <div class="shot-thumb"><img src="shot_9.png" alt="Screenshot 9"></div>
+    <div class="shot-thumb"><img src="shot_10.png" alt="Screenshot 10"></div>
+    <div class="shot-thumb"><img src="shot_11.png" alt="Screenshot 11"></div>
+    <div class="shot-thumb"><img src="shot_12.png" alt="Screenshot 12"></div>
+    <div class="shot-thumb"><img src="shot_13.png" alt="Screenshot 13"></div>
+    <div class="shot-thumb"><img src="shot_14.png" alt="Screenshot 14"></div>
+    <div class="shot-thumb"><img src="shot_15.png" alt="Screenshot 15"></div>
+    <div class="shot-thumb"><img src="shot_16.png" alt="Screenshot 16"></div>
+    <div class="shot-thumb"><img src="shot_17.png" alt="Screenshot 17"></div>
+    <div class="shot-thumb"><img src="shot_18.png" alt="Screenshot 18"></div>
+    <div class="shot-thumb"><img src="shot_19.png" alt="Screenshot 19"></div>
   </div>
 
   <div style="text-align:center;">
@@ -321,8 +188,19 @@ a{text-decoration:none;color:inherit}
   </div>
 </main>
 
+<!-- ================= LIGHTBOX HTML ================= -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <div class="lb-nav lb-prev" id="lbPrev">‹</div>
+  <img src="" alt="Fullscreen" class="lightbox-img" id="lbImg">
+  <div class="lb-nav lb-next" id="lbNext">›</div>
+  <div class="lb-counter" id="lbCounter">1 / 19</div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
 <script>
 (function(){
+  // --- Theme Switcher (No persistence) ---
   var root = document.documentElement;
   var dots = document.querySelectorAll('.theme-dot');
   function setTheme(name){
@@ -332,7 +210,68 @@ a{text-decoration:none;color:inherit}
   dots.forEach(function(d){
     d.addEventListener('click', function(){ setTheme(d.getAttribute('data-theme-btn')); });
   });
-  setTheme('midnight'); // Resets on reload
+  setTheme('midnight');
+
+  // --- Lightbox / Slideshow Logic ---
+  var thumbs = document.querySelectorAll('.shot-thumb img');
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCounter = document.getElementById('lbCounter');
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var currentIndex = 0;
+  var totalImages = thumbs.length;
+
+  // Open Lightbox
+  thumbs.forEach(function(img, index){
+    img.parentElement.addEventListener('click', function(){
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden'; // prevent background scrolling
+    });
+  });
+
+  // Update Image & Counter
+  function updateLightbox(){
+    lbImg.src = thumbs[currentIndex].src;
+    lbCounter.textContent = (currentIndex + 1) + ' / ' + totalImages;
+  }
+
+  // Close Lightbox
+  function closeLightbox(){
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+
+  // Next / Prev
+  lbNext.addEventListener('click', function(e){
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % totalImages;
+    updateLightbox();
+  });
+
+  lbPrev.addEventListener('click', function(e){
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+    updateLightbox();
+  });
+
+  // Close on clicking empty space
+  lightbox.addEventListener('click', function(e){
+    if(e.target === lightbox) closeLightbox();
+  });
+
+  // Keyboard Controls (Arrows & Escape)
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('active')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') lbNext.click();
+    if(e.key === 'ArrowLeft') lbPrev.click();
+  });
 })();
 </script>
 
